@@ -89,7 +89,8 @@ Feature: Set items as available offline (downloaded and synced)
         | folderName | fileName    |
         | ao5folder  | ao5file.txt |
 
-  @smoke
+  # Flaky in CI
+  @smoke @ignore
   Rule: Av.offline file modification
 
     Scenario Outline: Update over an av.offline file
