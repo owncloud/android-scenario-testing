@@ -63,6 +63,8 @@ Given user Alice is logged   # "user" prefix is mandatory
 | Back to root | `Alice browses to root folder` |
 | Open a link URL | `Alice opens a private link pointing to {word} with scheme {word}` |
 | Open a shortcut | `Alice opens the link shortcut` / `Alice opens the share shortcut` |
+| Tap the Shares bottom-nav tab | `Alice taps the Shares tab` (locator: `nav_shared_by_link_files`) |
+| Android back-button press | `Alice navigates back` |
 
 `opens` is for links and shortcuts only — never for folder navigation.
 
@@ -176,3 +178,4 @@ Alice removes {word} from the space {word}
 | `Alice deletes the password` / `Alice clears the password on the edit` | `Alice removes the password on the public link edit` |
 | `Alice opens the sharing panel for file X` | `Alice selects to share the file X` — context menu verb |
 | `Alice taps the trash/delete button on link "X"` (happy path) | use `Alice removes the public link "X" on {itemtype} {word}` for happy paths (composite); use `Alice taps the remove button on the public link "X"` only for disaggregated cancel scenarios — mirrors the edit/taps-to-edit split |
+| `Alice opens the Shares tab` | `Alice taps the Shares tab` — bottom-nav tap, not a link/shortcut `opens` |

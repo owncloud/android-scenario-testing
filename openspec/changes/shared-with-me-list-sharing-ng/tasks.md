@@ -126,10 +126,10 @@ These three scenarios are appended to the existing `src/test/resources/io/cucumb
 
 ## 7. steps_rules.md Update
 
-- [ ] 7.1 Add a row to the **Navigation verbs** table in `openspec/steps_rules.md` for `Alice taps the Shares tab` (bottom-nav tab tap, locator `nav_shared_by_link_files`).
-- [ ] 7.2 Add a row for `Alice navigates back` (back-button press).
-- [ ] 7.3 Add a row to the **Common mismatch traps** table: `Alice opens the Shares tab` → `Alice taps the Shares tab`.
+- [x] 7.1 Add a row to the **Navigation verbs** table in `openspec/steps_rules.md` for `Alice taps the Shares tab` (bottom-nav tab tap, locator `nav_shared_by_link_files`).
+- [x] 7.2 Add a row for `Alice navigates back` (back-button press).
+- [x] 7.3 Add a row to the **Common mismatch traps** table: `Alice opens the Shares tab` → `Alice taps the Shares tab`.
 
 ## 8. Compilation Check
 
-- [ ] 8.1 Run `./gradlew clean compileJava compileTestJava` and confirm no errors. Backend: oCIS.
+- [x] 8.1 Run `./gradlew clean compileJava compileTestJava` and confirm no errors. Backend: oCIS.
