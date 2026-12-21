@@ -338,6 +338,11 @@ public class FileListPage extends CommonPage {
         findId(DELETE_OPTION_ID).click();
     }
 
+    public boolean isFabDisplayed() {
+        Log.log(Level.FINE, "Check if FAB is displayed");
+        return !findListId(FAB_EXPAND_MENU_BUTTON_ID).isEmpty();
+    }
+
     private void selectOperationMenu(String operationName) {
         Log.log(Level.FINE, "Select operation from menu: " + operationName);
         openMenuActions();

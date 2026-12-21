@@ -28,7 +28,10 @@ _(none)_
 - `src/test/resources/io/cucumber/sharingng.feature` — three new scenarios appended.
 - `src/test/java/e2e/steps/ShareNGSteps.java` — new step definitions for Shares-tab navigation, FAB visibility (`shown`/`hidden` parameter), list-entry assertion (DataTable), and sharing-panel sections assertion (DataTable).
 - `src/test/java/e2e/tasks/ShareNGTasks.java` — new task methods (tap Shares tab, navigate back).
-- `src/test/java/e2e/assertions/ShareNGAssertions.java` — new assertion methods (list entry fields map, FAB not shown, sharing-panel sections map).
-- Existing NG page class(es) — new finder methods for Shares-tab UI elements.
+- `src/test/java/e2e/assertions/ShareNGAssertions.java` — new assertion methods (list entry fields map, FAB visibility, sharing-panel sections map).
+- **New** `src/test/java/e2e/pages/SharedWithMeNGPage.java` — page object for the Shared with me tab (distinct from the NG sharing panel).
+- `src/test/java/e2e/pages/ShareNGPage.java` — extended with sharing-panel section finders (`members_section`, `public_links_section`).
+- `src/test/java/e2e/pages/FileListPage.java` — extended with `isFabDisplayed()`.
+- `src/test/java/e2e/world/World.java` — new `sharedWithMeNGPage()` accessor.
 - oCIS backend only; scenarios run under the existing `@nooc10` feature tag in `sharingng.feature`.
 - All UI element locators are resolved: `nav_shared_by_link_files` (bottom-nav Shares tab), `shared_with_me_line` (sharer label), `file_list_size` (entry size), `members_section` ("Share with people"), `public_links_section` ("Public links").

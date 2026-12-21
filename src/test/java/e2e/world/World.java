@@ -37,6 +37,7 @@ import e2e.pages.RemoveDialogPage;
 import e2e.pages.SearchShareePage;
 import e2e.pages.ShareNGCreatePage;
 import e2e.pages.ShareNGPage;
+import e2e.pages.SharedWithMeNGPage;
 import e2e.pages.SharePage;
 import e2e.pages.ShortcutDialogPage;
 import e2e.pages.SidebarPage;
@@ -77,6 +78,7 @@ public class World {
     private SharePage sharePage;
     private ShareNGPage shareNGPage;
     private ShareNGCreatePage shareNGCreatePage;
+    private SharedWithMeNGPage sharedWithMeNGPage;
     private LinksPage linksPage;
     private PublicLinkNGPage publicLinkNGPage;
     private SearchShareePage searchShareePage;
@@ -192,6 +194,13 @@ public class World {
             shareNGCreatePage = new ShareNGCreatePage(driver);
         }
         return shareNGCreatePage;
+    }
+
+    public SharedWithMeNGPage sharedWithMeNGPage() {
+        if (sharedWithMeNGPage == null) {
+            sharedWithMeNGPage = new SharedWithMeNGPage(driver);
+        }
+        return sharedWithMeNGPage;
     }
 
     public LinksPage linksPage() {

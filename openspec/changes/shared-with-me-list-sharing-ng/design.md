@@ -56,7 +56,10 @@ The following steps have no existing equivalent and must be added to `ShareNGSte
 - `steps/ShareNGSteps.java` — new step definitions for Shares-tab navigation and list-entry assertions
 - `tasks/ShareNGTasks.java` — new task methods (tap Shares tab, navigate back)
 - `assertions/ShareNGAssertions.java` — new assertion methods (list entry metadata, sharing-panel section visibility)
-- Existing NG page class(es) — new finder methods for Shares-tab UI elements
+- **New** `pages/SharedWithMeNGPage.java` — page object for the Shared with me tab view (list container wait, item lookup, sharer text, size, role)
+- `pages/ShareNGPage.java` — extended with `isMembersSectionDisplayed()` and `isPublicLinksSectionDisplayed()` for the sharing panel; list-related finders live in `SharedWithMeNGPage` instead
+- `pages/FileListPage.java` — extended with `isFabDisplayed()` for FAB visibility assertion
+- `world/World.java` — new `sharedWithMeNGPage()` lazy accessor
 - Preconditions, feature file, and all other existing classes are unchanged.
 
 ## Risks / Trade-offs

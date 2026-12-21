@@ -86,22 +86,22 @@ These three scenarios are appended to the existing `src/test/resources/io/cucumb
 
 ## 2. Page Object
 
-- [ ] 2.1 Add a finder method for `nav_shared_by_link_files` (Shares tab) and for the list container (`shares_coordinator_layout`).
-- [ ] 2.2 Add finder methods for list-entry sub-elements: `shared_with_me_line` (sharer label), `file_list_size` (size). No role finder needed — assert absence by checking no role-like element is visible in the entry.
-- [ ] 2.3 Add a finder method for `fab_main` (FloatingActionsMenu) for the FAB visibility assertion (check whether it already exists before adding).
-- [ ] 2.4 Add finder methods for `members_section` ("Share with people") and `public_links_section` ("Public links") in the NG sharing panel (check whether they already exist before adding).
+- [x] 2.1 **`SharedWithMeNGPage` (new class)**: `waitForSharesListLoaded()` waits for `shares_coordinator_layout`. Nav tap reuses `FileListPage.openLinkShortcut()` (already uses `nav_shared_by_link_files`).
+- [x] 2.2 **`SharedWithMeNGPage`**: `isItemListedInSharedWithMe()`, `getSharedByText()` (`shared_with_me_line`), `isSizeDisplayedForItem()` (`file_list_size`), `isRoleDisplayedInRow()` (checks `member_role` absence).
+- [x] 2.3 **`FileListPage`**: `isFabDisplayed()` — reuses existing `FAB_EXPAND_MENU_BUTTON_ID` constant.
+- [x] 2.4 **`ShareNGPage`**: `isMembersSectionDisplayed()` (`members_section`), `isPublicLinksSectionDisplayed()` (`public_links_section`) — sharing panel only, not the list view.
 
 ## 3. Task Class
 
-- [ ] 3.1 Add `tapSharesTab()` to `ShareNGTasks.java`: taps `nav_shared_by_link_files` and waits for the list container (`shares_coordinator_layout`) to appear.
+- [ ] 3.1 Add `tapSharesTab()` to `ShareNGTasks.java`: calls `world.fileListPage().openLinkShortcut()` then `world.sharedWithMeNGPage().waitForSharesListLoaded()`.
 - [ ] 3.2 Add `navigateBack()` to `ShareNGTasks.java`: presses the Android back button (use `driver.navigate().back()` or the equivalent Appium call).
 
 ## 4. Assertion Class
 
-- [ ] 4.1 Add `assertItemListedInSharedWithMe(String itemName)` to `ShareNGAssertions.java`.
-- [ ] 4.2 Add `assertEntryFields(String itemName, Map<String,String> fields)` to `ShareNGAssertions.java`. Dispatches on keys: `shared by` (checks `shared_with_me_line` text), `size` (`shown` → assert `file_list_size` visible), `role` (`none` → assert no role element visible in the entry row).
-- [ ] 4.3 Add `assertUploadFabVisibility(String state)` to `ShareNGAssertions.java`: asserts `fab_main` is visible (`shown`) or not visible (`hidden`).
-- [ ] 4.4 Add `assertSharingPanelSections(Map<String,String> sections)` to `ShareNGAssertions.java`. Dispatches on keys: `permalink` (`shown` → assert permalink button displayed), `Share with people` (`shown`/`hidden` → check `members_section` visibility), `Public links` (`shown`/`hidden` → check `public_links_section` visibility).
+- [ ] 4.1 Add `assertItemListedInSharedWithMe(String itemName)` to `ShareNGAssertions.java` — delegates to `world.sharedWithMeNGPage().isItemListedInSharedWithMe()`.
+- [ ] 4.2 Add `assertEntryFields(String itemName, Map<String,String> fields)` to `ShareNGAssertions.java`. Dispatches on keys: `shared by` → `world.sharedWithMeNGPage().getSharedByText()`; `size: shown` → `world.sharedWithMeNGPage().isSizeDisplayedForItem()`; `role: none` → `!world.sharedWithMeNGPage().isRoleDisplayedInRow()`.
+- [ ] 4.3 Add `assertUploadFabVisibility(String state)` to `ShareNGAssertions.java` — delegates to `world.fileListPage().isFabDisplayed()`; `shown` expects true, `hidden` expects false.
+- [ ] 4.4 Add `assertSharingPanelSections(Map<String,String> sections)` to `ShareNGAssertions.java`. Dispatches on keys: `permalink` → `world.shareNGPage().isPermalinkButtonDisplayed()`; `Share with people` → `world.shareNGPage().isMembersSectionDisplayed()`; `Public links` → `world.shareNGPage().isPublicLinksSectionDisplayed()`. Values `shown`/`hidden` drive the boolean expectation.
 
 ## 5. Step Definitions
 
