@@ -33,6 +33,11 @@ public class SharedWithMeNGPage extends CommonPage {
         waitById(WAIT_TIME, SHARES_LIST_CONTAINER_ID);
     }
 
+    public void navigateBack() {
+        Log.log(Level.FINE, "Press Android back button");
+        driver.navigate().back();
+    }
+
     public boolean isItemListedInSharedWithMe(String itemName) {
         Log.log(Level.FINE, "Check item listed in Shared with me: " + itemName);
         return findItemInSharedListOrNull(itemName) != null;

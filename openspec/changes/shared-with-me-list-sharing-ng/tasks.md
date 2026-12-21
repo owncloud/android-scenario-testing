@@ -93,8 +93,8 @@ These three scenarios are appended to the existing `src/test/resources/io/cucumb
 
 ## 3. Task Class
 
-- [ ] 3.1 Add `tapSharesTab()` to `ShareNGTasks.java`: calls `world.fileListPage().openLinkShortcut()` then `world.sharedWithMeNGPage().waitForSharesListLoaded()`.
-- [ ] 3.2 Add `navigateBack()` to `ShareNGTasks.java`: presses the Android back button (use `driver.navigate().back()` or the equivalent Appium call).
+- [x] 3.1 Add `tapSharesTab()` to `ShareNGTasks.java`: calls `world.fileListPage().openLinkShortcut()` then `world.sharedWithMeNGPage().waitForSharesListLoaded()`.
+- [x] 3.2 Add `navigateBack()` to `ShareNGTasks.java`: calls `world.sharedWithMeNGPage().navigateBack()` which invokes `driver.navigate().back()`.
 
 ## 4. Assertion Class
 
