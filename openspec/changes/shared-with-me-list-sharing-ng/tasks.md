@@ -98,10 +98,10 @@ These three scenarios are appended to the existing `src/test/resources/io/cucumb
 
 ## 4. Assertion Class
 
-- [ ] 4.1 Add `assertItemListedInSharedWithMe(String itemName)` to `ShareNGAssertions.java` — delegates to `world.sharedWithMeNGPage().isItemListedInSharedWithMe()`.
-- [ ] 4.2 Add `assertEntryFields(String itemName, Map<String,String> fields)` to `ShareNGAssertions.java`. Dispatches on keys: `shared by` → `world.sharedWithMeNGPage().getSharedByText()`; `size: shown` → `world.sharedWithMeNGPage().isSizeDisplayedForItem()`; `role: none` → `!world.sharedWithMeNGPage().isRoleDisplayedInRow()`.
-- [ ] 4.3 Add `assertUploadFabVisibility(String state)` to `ShareNGAssertions.java` — delegates to `world.fileListPage().isFabDisplayed()`; `shown` expects true, `hidden` expects false.
-- [ ] 4.4 Add `assertSharingPanelSections(Map<String,String> sections)` to `ShareNGAssertions.java`. Dispatches on keys: `permalink` → `world.shareNGPage().isPermalinkButtonDisplayed()`; `Share with people` → `world.shareNGPage().isMembersSectionDisplayed()`; `Public links` → `world.shareNGPage().isPublicLinksSectionDisplayed()`. Values `shown`/`hidden` drive the boolean expectation.
+- [x] 4.1 Add `assertItemListedInSharedWithMe(String itemName)` to `ShareNGAssertions.java` — delegates to `world.sharedWithMeNGPage().isItemListedInSharedWithMe()`.
+- [x] 4.2 Add `assertEntryFields(String itemName, Map<String,String> fields)` to `ShareNGAssertions.java`. Dispatches on keys: `shared by` → `world.sharedWithMeNGPage().getSharedByText()`; `size: shown` → `world.sharedWithMeNGPage().isSizeDisplayedForItem()`; `role: none` → `!world.sharedWithMeNGPage().isRoleDisplayedInRow()`.
+- [x] 4.3 Add `assertUploadFabVisibility(String state)` to `ShareNGAssertions.java` — delegates to `world.fileListPage().isFabDisplayed()`; `shown` expects true, `hidden` expects false.
+- [x] 4.4 Add `assertSharingPanelSections(Map<String,String> sections)` to `ShareNGAssertions.java`. Dispatches on keys: `permalink` → `world.shareNGPage().isPermalinkButtonDisplayed()`; `Share with people` → `world.shareNGPage().isMembersSectionDisplayed()`; `Public links` → `world.shareNGPage().isPublicLinksSectionDisplayed()`. Values `shown`/`hidden` drive the boolean expectation.
 
 ## 5. Step Definitions
 

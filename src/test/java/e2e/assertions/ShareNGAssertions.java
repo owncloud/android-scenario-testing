@@ -79,6 +79,76 @@ public class ShareNGAssertions {
         world.shareNGPage().closeShareSheet();
     }
 
+    public void assertItemListedInSharedWithMe(String itemName) {
+        Log.log(Level.FINE, "Assert item listed in Shared with me: " + itemName);
+        assertThat(world.sharedWithMeNGPage().isItemListedInSharedWithMe(itemName))
+                .as("'%s' should be listed in the Shared with me list", itemName)
+                .isTrue();
+    }
+
+    public void assertEntryFields(String itemName, Map<String, String> fields) {
+        Log.log(Level.FINE, "Assert entry fields for: " + itemName);
+        for (Map.Entry<String, String> entry : fields.entrySet()) {
+            assertEntryField(itemName, entry.getKey(), entry.getValue());
+        }
+    }
+
+    public void assertUploadFabVisibility(String state) {
+        Log.log(Level.FINE, "Assert upload FAB is: " + state);
+        assertThat(world.fileListPage().isFabDisplayed())
+                .as("upload FAB should be %s", state)
+                .isEqualTo("shown".equals(state));
+    }
+
+    public void assertSharingPanelSections(Map<String, String> sections) {
+        Log.log(Level.FINE, "Assert sharing panel sections");
+        for (Map.Entry<String, String> entry : sections.entrySet()) {
+            assertPanelSection(entry.getKey(), entry.getValue());
+        }
+    }
+
+    private void assertEntryField(String itemName, String key, String value) {
+        switch (key) {
+            case "shared by" -> assertSharedBy(itemName, value);
+            case "size" -> assertSizeDisplayed(itemName, value);
+            case "role" -> assertRoleDisplayed(itemName, value);
+        }
+    }
+
+    private void assertSharedBy(String itemName, String expectedSharer) {
+        String actual = world.sharedWithMeNGPage().getSharedByText(itemName);
+        assertThat(actual)
+                .as("entry '%s' should display sharer '%s'", itemName, expectedSharer)
+                .contains(expectedSharer);
+    }
+
+    private void assertSizeDisplayed(String itemName, String expected) {
+        assertThat(world.sharedWithMeNGPage().isSizeDisplayedForItem(itemName))
+                .as("entry '%s' size should be %s", itemName, expected)
+                .isEqualTo("shown".equals(expected));
+    }
+
+    private void assertRoleDisplayed(String itemName, String expected) {
+        assertThat(world.sharedWithMeNGPage().isRoleDisplayedInRow(itemName))
+                .as("entry '%s' should display no role information", itemName)
+                .isEqualTo(!"none".equals(expected));
+    }
+
+    private void assertPanelSection(String section, String expected) {
+        boolean shown = "shown".equals(expected);
+        switch (section) {
+            case "permalink" -> assertThat(world.shareNGPage().isPermalinkButtonDisplayed())
+                    .as("permalink button should be %s", expected)
+                    .isEqualTo(shown);
+            case "Share with people" -> assertThat(world.shareNGPage().isMembersSectionDisplayed())
+                    .as("'Share with people' section should be %s", expected)
+                    .isEqualTo(shown);
+            case "Public links" -> assertThat(world.shareNGPage().isPublicLinksSectionDisplayed())
+                    .as("'Public links' section should be %s", expected)
+                    .isEqualTo(shown);
+        }
+    }
+
     public void assertUserHasAccess(String userType, String sharee, String itemName) throws IOException {
         Log.log(Level.FINE, "Assert " + sharee + " has access to item: " + itemName);
         assertThat(isAccessible(userType, sharee, itemName))
