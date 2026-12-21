@@ -105,12 +105,12 @@ These three scenarios are appended to the existing `src/test/resources/io/cucumb
 
 ## 5. Step Definitions
 
-- [ ] 5.1 Add the `@When` step `Alice taps the Shares tab` to `ShareNGSteps.java` — calls `world.shareNGTasks().tapSharesTab()`.
-- [ ] 5.2 Add the `@When` step `Alice navigates back` to `ShareNGSteps.java` — calls `world.shareNGTasks().navigateBack()`.
-- [ ] 5.3 Add the `@Then` step `{word} should be listed in the Shared with me list` to `ShareNGSteps.java` — delegates to `shareNGAssertions().assertItemListedInSharedWithMe(itemName)`.
-- [ ] 5.4 Add the `@Then` step `the entry {word} should be displayed with the following fields` to `ShareNGSteps.java` — accepts a DataTable, calls `shareNGAssertions().assertEntryFields(itemName, table.asMap(...))`.
-- [ ] 5.5 Add the `@Then` step `the upload FAB is {word}` to `ShareNGSteps.java` — calls `shareNGAssertions().assertUploadFabVisibility(state)`. Values: `shown` / `hidden`.
-- [ ] 5.6 Add the `@Then` step `the sharing panel shows the following sections` to `ShareNGSteps.java` — accepts a DataTable, calls `shareNGAssertions().assertSharingPanelSections(table.asMap(...))`.
+- [x] 5.1 Add the `@When` step `Alice taps the Shares tab` to `ShareNGSteps.java` — calls `world.shareNGTasks().tapSharesTab()`.
+- [x] 5.2 Add the `@When` step `Alice navigates back` to `ShareNGSteps.java` — calls `world.shareNGTasks().navigateBack()`.
+- [x] 5.3 Add the `@Then` step `{word} should be listed in the Shared with me list` to `ShareNGSteps.java` — delegates to `shareNGAssertions().assertItemListedInSharedWithMe(itemName)`.
+- [x] 5.4 Add the `@Then` step `the entry {word} should be displayed with the following fields` to `ShareNGSteps.java` — accepts a DataTable, calls `shareNGAssertions().assertEntryFields(itemName, table.asMap(...))`.
+- [x] 5.5 Add the `@Then` step `the upload FAB is {word}` to `ShareNGSteps.java` — calls `shareNGAssertions().assertUploadFabVisibility(state)`. Values: `shown` / `hidden`.
+- [x] 5.6 Add the `@Then` step `the sharing panel shows the following sections` to `ShareNGSteps.java` — accepts a DataTable, calls `shareNGAssertions().assertSharingPanelSections(table.asMap(...))`.
 
 ## 6. Feature File
 
