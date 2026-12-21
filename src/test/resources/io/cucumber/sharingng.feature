@@ -78,3 +78,60 @@ Feature: Sharing NG
         | folder | ShareNG8      | test   | group      | Can edit with trashbin | 10             | Can view               |                   |
         | file   | ShareNG9.txt  | Bob    | user       | Can view               | 10             | Can edit               | 10                |
         | folder | ShareNG10     | Bob    | user       | Can edit               | 10             | Can edit               | 20                |
+
+  @sharedwithmeng
+  Rule: Shared with me list via NG
+
+    Scenario Outline: User sees who shared each resource in the Shares tab
+      Given the following items have been created in <sharer> account
+        | type   | name   |
+        | <type> | <item> |
+      And <sharer> has shared <type> <item> with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      Then <item> should be listed in the Shared with me list
+      And the entry <item> should be displayed with the following fields
+        | shared by | <sharer> |
+        | size      | shown    |
+        | role      | none     |
+
+      Examples:
+        | type | item            | sharer | permission |
+        | file | listshares1.txt | Bob    | Viewer     |
+
+    Scenario Outline: FAB visibility inside a shared folder depends on permission
+      Given the following items have been created in Bob account
+        | type   | name        |
+        | folder | listshares2 |
+      And Bob has shared folder listshares2 with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      And Alice browses into listshares2
+      Then folder listshares2 is opened in the app
+      And the upload FAB is <fab>
+      When Alice navigates back
+      Then listshares2 should be listed in the Shared with me list
+
+      Examples:
+        | permission | fab    |
+        | Viewer     | hidden |
+        | Editor     | shown  |
+
+    Scenario Outline: Viewer-shared folder can be set offline and shows only the permalink
+      Given the following items have been created in Bob account
+        | type     | name   |
+        | <type>   | <item> |
+      And Bob has shared <type> <item> with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      And Alice selects to set as av.offline the item <item>
+      Then Alice should see <type> <item> as av.offline
+      When Alice selects to share the <type> <item>
+      Then the sharing panel shows the following sections
+        | permalink         | shown  |
+        | Share with people | hidden |
+        | Public links      | hidden |
+
+      Examples:
+        | type   | item        | permission |
+        | folder | listshares3 | Viewer     |

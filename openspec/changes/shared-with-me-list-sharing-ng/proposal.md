@@ -4,7 +4,7 @@ On oCIS (spaces-enabled) accounts the app uses the new NG sharing API to populat
 
 ## What Changes
 
-- Three new Gherkin scenarios added to the existing `sharingng.feature`.
+- Three new Gherkin scenarios added to the existing `sharingng.feature` under a new `@sharedwithmeng` Rule.
 - New step definitions added to the existing `ShareNGSteps.java`, backed by new methods in `ShareNGTasks.java`, `ShareNGAssertions.java`, and `ShareNGPage.java` (or whichever NG page class owns the sharing panel).
 
 ### Scenarios

@@ -7,54 +7,62 @@
 These three scenarios are appended to the existing `src/test/resources/io/cucumber/sharingng.feature` (which already provides the `@sharingng @nooc10` feature tag and the `Background: Given user Alice is logged`).
 
 ```gherkin
-  @sharedwithmelistng
-  Scenario: User sees who shared each resource in the Shares tab
-    Given the following items have been created in Bob account
-      | type | name            |
-      | file | listshares1.txt |
-    And Bob has shared file listshares1.txt with Alice with
-      | permission | Viewer |
-    When Alice taps the Shares tab
-    Then listshares1.txt should be listed in the Shared with me list
-    And the entry listshares1.txt should be displayed with the following fields
-      | shared by | Bob   |
-      | size      | shown |
-      | role      | none  |
+  @sharedwithmeng
+  Rule: Shared with me list via NG
 
-  @sharedwithmefabng
-  Scenario Outline: FAB visibility inside a shared folder depends on permission
-    Given the following items have been created in Bob account
-      | type   | name        |
-      | folder | listshares2 |
-    And Bob has shared folder listshares2 with Alice with
-      | permission | <permission> |
-    When Alice taps the Shares tab
-    And Alice browses into listshares2
-    Then folder listshares2 is opened in the app
-    And the upload FAB is <fab>
-    When Alice navigates back
-    Then listshares2 should be listed in the Shared with me list
+    Scenario Outline: User sees who shared each resource in the Shares tab
+      Given the following items have been created in <sharer> account
+        | type   | name   |
+        | <type> | <item> |
+      And <sharer> has shared <type> <item> with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      Then <item> should be listed in the Shared with me list
+      And the entry <item> should be displayed with the following fields
+        | shared by | <sharer> |
+        | size      | shown    |
+        | role      | none     |
 
-    Examples:
-      | permission | fab    |
-      | Viewer     | hidden |
-      | Editor     | shown  |
+      Examples:
+        | type | item            | sharer | permission |
+        | file | listshares1.txt | Bob    | Viewer     |
 
-  @sharedwithmeopsng
-  Scenario: Viewer-shared folder can be set offline and shows only the permalink
-    Given the following items have been created in Bob account
-      | type   | name        |
-      | folder | listshares2 |
-    And Bob has shared folder listshares2 with Alice with
-      | permission | Viewer |
-    When Alice taps the Shares tab
-    And Alice selects to set as av.offline the item listshares2
-    Then Alice should see folder listshares2 as av.offline
-    When Alice selects to share the folder listshares2
-    Then the sharing panel shows the following sections
-      | permalink         | shown  |
-      | Share with people | hidden |
-      | Public links      | hidden |
+    Scenario Outline: FAB visibility inside a shared folder depends on permission
+      Given the following items have been created in Bob account
+        | type   | name        |
+        | folder | listshares2 |
+      And Bob has shared folder listshares2 with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      And Alice browses into listshares2
+      Then folder listshares2 is opened in the app
+      And the upload FAB is <fab>
+      When Alice navigates back
+      Then listshares2 should be listed in the Shared with me list
+
+      Examples:
+        | permission | fab    |
+        | Viewer     | hidden |
+        | Editor     | shown  |
+
+    Scenario Outline: Viewer-shared folder can be set offline and shows only the permalink
+      Given the following items have been created in Bob account
+        | type     | name   |
+        | <type>   | <item> |
+      And Bob has shared <type> <item> with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      And Alice selects to set as av.offline the item <item>
+      Then Alice should see <type> <item> as av.offline
+      When Alice selects to share the <type> <item>
+      Then the sharing panel shows the following sections
+        | permalink         | shown  |
+        | Share with people | hidden |
+        | Public links      | hidden |
+
+      Examples:
+        | type   | item        | permission |
+        | folder | listshares3 | Viewer     |
 ```
 
 ---
@@ -114,7 +122,7 @@ These three scenarios are appended to the existing `src/test/resources/io/cucumb
 
 ## 6. Feature File
 
-- [ ] 6.1 Append the three scenarios from the **Adapted Scenarios** section above to `src/test/resources/io/cucumber/sharingng.feature`.
+- [x] 6.1 Append the three scenarios from the **Adapted Scenarios** section above to `src/test/resources/io/cucumber/sharingng.feature`.
 
 ## 7. steps_rules.md Update
 
