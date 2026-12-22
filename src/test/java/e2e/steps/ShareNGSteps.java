@@ -51,6 +51,18 @@ public class ShareNGSteps {
         world.shareNGTasks().removeShare(sharee);
     }
 
+    @When("Alice taps the Shares tab")
+    public void alice_taps_shares_tab() {
+        StepLogger.logCurrentStep(Level.FINE);
+        world.shareNGTasks().tapSharesTab();
+    }
+
+    @When("Alice navigates back")
+    public void alice_navigates_back() {
+        StepLogger.logCurrentStep(Level.FINE);
+        world.shareNGTasks().navigateBack();
+    }
+
     @When("Alice taps the permalink button")
     public void alice_taps_permalink_button() {
         StepLogger.logCurrentStep(Level.FINE);
@@ -91,5 +103,29 @@ public class ShareNGSteps {
     public void sharee_should_not_be_visible(String sharee) {
         StepLogger.logCurrentStep(Level.FINE);
         world.shareNGAssertions().assertShareeIsNotVisible(sharee);
+    }
+
+    @Then("{word} should be listed in the Shared with me list")
+    public void item_should_be_listed_in_shared_with_me(String itemName) {
+        StepLogger.logCurrentStep(Level.FINE);
+        world.shareNGAssertions().assertItemListedInSharedWithMe(itemName);
+    }
+
+    @Then("the entry {word} should be displayed with the following fields")
+    public void entry_should_be_displayed_with_fields(String itemName, DataTable table) {
+        StepLogger.logCurrentStep(Level.FINE);
+        world.shareNGAssertions().assertEntryFields(itemName, table.asMap(String.class, String.class));
+    }
+
+    @Then("the upload FAB is {word}")
+    public void upload_fab_is(String state) {
+        StepLogger.logCurrentStep(Level.FINE);
+        world.shareNGAssertions().assertUploadFabVisibility(state);
+    }
+
+    @Then("the sharing panel shows the following sections")
+    public void sharing_panel_shows_sections(DataTable table) {
+        StepLogger.logCurrentStep(Level.FINE);
+        world.shareNGAssertions().assertSharingPanelSections(table.asMap(String.class, String.class));
     }
 }

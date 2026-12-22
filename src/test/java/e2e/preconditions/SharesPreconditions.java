@@ -39,7 +39,7 @@ public class SharesPreconditions {
             throws IOException, ParserConfigurationException, SAXException {
         Log.log(Level.FINE, "Preparing ShareNG share. Sharing user: " + sharingUser
                 + " - Item: " + itemName + " - Recipient: " + recipientUser + " - Permission: " + permission);
-        world.graphAPI().createShare(itemName, recipientUser, shareeType, permission, expirationDate);
+        world.graphAPI().createShare(sharingUser, itemName, recipientUser, shareeType, permission, expirationDate);
     }
 
     public void privateShareExists(String sharingUser, int shareLevel, String itemName,

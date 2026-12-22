@@ -234,7 +234,7 @@ public class GraphAPI extends CommonAPI {
             throws IOException, SAXException, ParserConfigurationException {
         Log.log(Level.FINE, "Get link: " + linkName + " for item: " + itemName);
         String driveId = personalSpaces.get("Alice");
-        String itemId = getItemId(driveId, itemName);
+        String itemId = getItemId(driveId, itemName, "Alice");
         String url = urlServer + members + driveId + "/items/" + itemId + "/permissions";
         Log.log(Level.FINE, "URL: " + url);
         Request request = getRequest(url);
@@ -360,7 +360,7 @@ public class GraphAPI extends CommonAPI {
         Log.log(Level.FINE, "Create public link for item: " + itemName + " Name: " + linkName
                 + " Permission: " + permission + " Expiration: " + expirationDays);
         String driveId = personalSpaces.get(sharingUser);
-        String itemId = getItemId(driveId, itemName);
+        String itemId = getItemId(driveId, itemName, sharingUser);
         String permissionName = getPermissionName(permission);
         boolean hasExpiration = expirationDays != null && !expirationDays.trim().isEmpty();
         String url = urlServer + members + driveId + "/items/" + itemId + "/createLink";
@@ -458,12 +458,12 @@ public class GraphAPI extends CommonAPI {
         return true;
     }
 
-    public void createShare(String itemName, String sharee, String shareeType,
+    public void createShare(String sharingUser, String itemName, String sharee, String shareeType,
             String permission, String expirationDate) throws IOException, SAXException, ParserConfigurationException {
         Log.log(Level.FINE, "Create NG share. Item: " + itemName + " - Sharee: " + sharee
                 + " (" + shareeType + ") - Permission: " + permission + " - Expiration: " + expirationDate);
-        String driveId = personalSpaces.get("Alice");
-        String itemId = getItemId(driveId, itemName);
+        String driveId = personalSpaces.get(sharingUser);
+        String itemId = getItemId(driveId, itemName, sharingUser);
         String shareeId = "group".equalsIgnoreCase(shareeType) ? getGroupId(sharee) : getUserIdFromName(sharee).getId();
         String roleId = mapPermissionToRoleId(permission);
         boolean hasExpiration = expirationDate != null && !expirationDate.trim().isEmpty();
@@ -484,7 +484,7 @@ public class GraphAPI extends CommonAPI {
         String json = jsonBuilder.toString();
         Log.log(Level.FINE, "Body: " + json);
         RequestBody body = RequestBody.create(JSON, json);
-        Request request = postRequest(url, body, "Alice");
+        Request request = postRequest(url, body, sharingUser);
         Response response = httpClient.newCall(request).execute();
         int code = response.code();
         String responseBody = response.body() != null ? response.body().string() : "";
@@ -496,12 +496,12 @@ public class GraphAPI extends CommonAPI {
         }
     }
 
-    private String getItemId(String driveId, String itemName) throws IOException, SAXException, ParserConfigurationException {
+    private String getItemId(String driveId, String itemName, String sharingUser) throws IOException, SAXException, ParserConfigurationException {
         Log.log(Level.FINE, "Get item ID for: " + itemName + " in drive: " + driveId);
         String url = urlServer + spacesEndpoint + driveId + "/" + itemName;
         Log.log(Level.FINE, "URL: " + url);
         RequestBody body = RequestBody.create(MediaType.parse("application/xml; charset=utf-8"), basicPropfindBody);
-        Request request = davRequest(url, "PROPFIND", body, "Alice");
+        Request request = davRequest(url, "PROPFIND", body, sharingUser);
         Response response = httpClient.newCall(request).execute();
         String xml = response.body() != null ? response.body().string() : "";
         response.close();
@@ -534,9 +534,9 @@ public class GraphAPI extends CommonAPI {
 
     private String mapPermissionToRoleId(String permission) {
         return switch (permission) {
-            case "Can edit" -> "1c996275-f1c9-4e71-abdf-a42f6495e960";
+            case "Can edit", "Editor" -> "1c996275-f1c9-4e71-abdf-a42f6495e960";
             case "Can edit with trashbin" -> "fb6c3e19-e378-47e5-b277-9732f9de6e21";
-            default -> "b1e2218d-eef8-4d4c-b82d-0f1a1b48f3b5"; // Can view
+            default -> "b1e2218d-eef8-4d4c-b82d-0f1a1b48f3b5"; // Can view / Viewer
         };
     }
 }

@@ -34,6 +34,8 @@ public class ShareNGPage extends CommonPage {
     private static final String EXPIRATION_DATE_ID = "com.owncloud.android:id/expiration_date";
     private static final String REMOVE_MEMBER_BUTTON_ID = "com.owncloud.android:id/remove_member_button";
     private static final String EDIT_MEMBER_BUTTON_ID = "com.owncloud.android:id/edit_member_button";
+    private static final String MEMBERS_SECTION_ID = "com.owncloud.android:id/members_section";
+    private static final String PUBLIC_LINKS_SECTION_ID = "com.owncloud.android:id/public_links_section";
 
     public ShareNGPage(AndroidDriver driver) {
         super(driver);
@@ -90,7 +92,7 @@ public class ShareNGPage extends CommonPage {
 
     public boolean isPermalinkButtonDisplayed() {
         Log.log(Level.FINE, "Check if permalink button is displayed");
-        return !findListId("com.owncloud.android:id/permanent_link_button").isEmpty();
+        return !waitForListById(WAIT_TIME, "com.owncloud.android:id/permanent_link_button").isEmpty();
     }
 
     public void tapPermalinkButton() {
@@ -106,6 +108,16 @@ public class ShareNGPage extends CommonPage {
     public void closeShareSheet() {
         Log.log(Level.FINE, "Dismiss system share sheet");
         driver.navigate().back();
+    }
+
+    public boolean isMembersSectionDisplayed() {
+        Log.log(Level.FINE, "Check if 'Share with people' section is displayed");
+        return !findListId(MEMBERS_SECTION_ID).isEmpty();
+    }
+
+    public boolean isPublicLinksSectionDisplayed() {
+        Log.log(Level.FINE, "Check if 'Public links' section is displayed");
+        return !findListId(PUBLIC_LINKS_SECTION_ID).isEmpty();
     }
 
     private WebElement findShareByNameOrNull(String sharee) {

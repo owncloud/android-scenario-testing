@@ -63,6 +63,8 @@ Given user Alice is logged   # "user" prefix is mandatory
 | Back to root | `Alice browses to root folder` |
 | Open a link URL | `Alice opens a private link pointing to {word} with scheme {word}` |
 | Open a shortcut | `Alice opens the link shortcut` / `Alice opens the share shortcut` |
+| Tap the Shares bottom-nav tab | `Alice taps the Shares tab` (locator: `nav_shared_by_link_files`) |
+| Android back-button press | `Alice navigates back` |
 
 `opens` is for links and shortcuts only — never for folder navigation.
 
@@ -130,6 +132,15 @@ Alice creates public link on {itemtype} {word} via NG with the following fields 
 | Edit permissions (legacy) | `Alice edits the share on {itemtype} {word} with permissions {word}` |
 | Shared by link (precondition) | `{word} has shared the {itemtype} {word} by link` |
 
+## Shared with me NG
+
+| | Step pattern |
+|---|---|
+| Item appears in list | `{word} should be listed in the Shared with me list` |
+| Entry fields (DataTable) | `the entry {word} should be displayed with the following fields` — DataTable keys: `shared by`, `size`, `role` |
+| Upload FAB visibility | `the upload FAB is {word}` — `{word}` = `shown` or `hidden` |
+| Sharing panel sections (DataTable) | `the sharing panel shows the following sections` — DataTable keys: `permalink`, `Share with people`, `Public links`; values: `shown` or `hidden` |
+
 ## Spaces
 
 ```
@@ -176,3 +187,8 @@ Alice removes {word} from the space {word}
 | `Alice deletes the password` / `Alice clears the password on the edit` | `Alice removes the password on the public link edit` |
 | `Alice opens the sharing panel for file X` | `Alice selects to share the file X` — context menu verb |
 | `Alice taps the trash/delete button on link "X"` (happy path) | use `Alice removes the public link "X" on {itemtype} {word}` for happy paths (composite); use `Alice taps the remove button on the public link "X"` only for disaggregated cancel scenarios — mirrors the edit/taps-to-edit split |
+| `Alice opens the Shares tab` | `Alice taps the Shares tab` — bottom-nav tap, not a link/shortcut `opens` |
+| `{word} should appear in the Shared with me list` | `{word} should be listed in the Shared with me list` — `listed`, not `appear` |
+| `the item {word} should show the following fields` | `the entry {word} should be displayed with the following fields` — `entry`, not `item`; `displayed with`, not `show` |
+| `the FAB is shown` / `Alice should see the upload FAB` | `the upload FAB is {word}` — no Alice subject; `upload FAB` is the full token |
+| `the sharing panel displays the following sections` / `the share panel shows` | `the sharing panel shows the following sections` — `sharing` not `share`; `shows` not `displays` |

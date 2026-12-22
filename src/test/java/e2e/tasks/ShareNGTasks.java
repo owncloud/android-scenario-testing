@@ -21,6 +21,17 @@ public class ShareNGTasks {
         this.world = world;
     }
 
+    public void tapSharesTab() {
+        Log.log(Level.FINE, "Tap Shares tab");
+        world.fileListPage().openLinkShortcut();
+        world.sharedWithMeNGPage().waitForSharesListLoaded();
+    }
+
+    public void navigateBack() {
+        Log.log(Level.FINE, "Navigate back");
+        world.sharedWithMeNGPage().navigateBack();
+    }
+
     public void addSharee(String shareeType, String sharee, Map<String, String> fields) {
         Log.log(Level.FINE, "Add sharee. Type: " + shareeType + " - Sharee: " + sharee);
         world.shareNGPage().addShare();
