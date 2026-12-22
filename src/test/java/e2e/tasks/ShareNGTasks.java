@@ -24,7 +24,7 @@ public class ShareNGTasks {
     public void tapSharesTab() {
         Log.log(Level.FINE, "Tap Shares tab");
         world.fileListPage().openLinkShortcut();
-        world.fileListPage().refreshList();
+        world.sharedWithMeNGPage().waitForSharesListLoaded();
     }
 
     public void navigateBack() {

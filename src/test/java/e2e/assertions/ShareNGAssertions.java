@@ -112,6 +112,7 @@ public class ShareNGAssertions {
             case "shared by" -> assertSharedBy(itemName, value);
             case "size" -> assertSizeDisplayed(itemName, value);
             case "role" -> assertRoleDisplayed(itemName, value);
+            default -> throw new IllegalArgumentException("Unknown entry field key: " + key);
         }
     }
 
@@ -146,6 +147,7 @@ public class ShareNGAssertions {
             case "Public links" -> assertThat(world.shareNGPage().isPublicLinksSectionDisplayed())
                     .as("'Public links' section should be %s", expected)
                     .isEqualTo(shown);
+            default -> throw new IllegalArgumentException("Unknown panel section key: " + section);
         }
     }
 

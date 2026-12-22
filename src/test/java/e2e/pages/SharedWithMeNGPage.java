@@ -22,9 +22,15 @@ public class SharedWithMeNGPage extends CommonPage {
     private static final String SHARED_WITH_ME_LINE_ID = "com.owncloud.android:id/shared_with_me_line";
     private static final String FILE_LIST_SIZE_ID = "com.owncloud.android:id/file_list_size";
     private static final String MEMBER_ROLE_ID = "com.owncloud.android:id/member_role";
+    private static final String SHARES_COORDINATOR_LAYOUT_ID = "com.owncloud.android:id/shares_coordinator_layout";
 
     public SharedWithMeNGPage(AndroidDriver driver) {
         super(driver);
+    }
+
+    public void waitForSharesListLoaded() {
+        Log.log(Level.FINE, "Wait for shares list to be loaded");
+        waitById(WAIT_TIME, SHARES_COORDINATOR_LAYOUT_ID);
     }
 
     public void navigateBack() {
