@@ -119,6 +119,9 @@ public class ShareNGAssertions {
     private void assertSharedBy(String itemName, String expectedSharer) {
         String actual = world.sharedWithMeNGPage().getSharedByText(itemName);
         assertThat(actual)
+                .as("'%s' not found in Shared with me list", itemName)
+                .isNotNull();
+        assertThat(actual)
                 .as("entry '%s' should display 'Shared by %s'", itemName, expectedSharer)
                 .isEqualTo("Shared by " + expectedSharer);
     }
@@ -131,7 +134,7 @@ public class ShareNGAssertions {
 
     private void assertRoleDisplayed(String itemName, String expected) {
         assertThat(world.sharedWithMeNGPage().isRoleDisplayedInRow(itemName))
-                .as("entry '%s' should display no role information", itemName)
+                .as("entry '%s' role visibility should be '%s'", itemName, expected)
                 .isEqualTo(!"none".equals(expected));
     }
 
