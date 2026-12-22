@@ -82,6 +82,7 @@ Feature: Sharing NG
   @sharedwithmeng
   Rule: Shared with me list via NG
 
+    @smoke
     Scenario Outline: User sees who shared each resource in the Shares tab
       Given the following items have been created in <sharer> account
         | type   | name   |
