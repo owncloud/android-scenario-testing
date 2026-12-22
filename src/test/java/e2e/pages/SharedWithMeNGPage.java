@@ -17,7 +17,6 @@ import io.appium.java_client.android.AndroidDriver;
 
 public class SharedWithMeNGPage extends CommonPage {
 
-    private static final String SHARES_LIST_CONTAINER_ID = "com.owncloud.android:id/shares_coordinator_layout";
     private static final String FILE_LIST_ITEM_ID = "com.owncloud.android:id/file_list_constraint_layout";
     private static final String FILE_LIST_NAME_ID = "com.owncloud.android:id/Filename";
     private static final String SHARED_WITH_ME_LINE_ID = "com.owncloud.android:id/shared_with_me_line";
@@ -26,11 +25,6 @@ public class SharedWithMeNGPage extends CommonPage {
 
     public SharedWithMeNGPage(AndroidDriver driver) {
         super(driver);
-    }
-
-    public void waitForSharesListLoaded() {
-        Log.log(Level.FINE, "Wait for Shares list to load");
-        waitById(WAIT_TIME, SHARES_LIST_CONTAINER_ID);
     }
 
     public void navigateBack() {

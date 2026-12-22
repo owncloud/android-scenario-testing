@@ -101,32 +101,44 @@ Feature: Sharing NG
 
     Scenario Outline: FAB visibility inside a shared folder depends on permission
       Given the following items have been created in Bob account
-        | type   | name        |
-        | folder | listshares2 |
-      And Bob has shared folder listshares2 with Alice with
+        | type   | name   |
+        | folder | <item> |
+      And Bob has shared folder <item> with Alice with
         | permission | <permission> |
       When Alice taps the Shares tab
-      And Alice browses into listshares2
-      Then folder listshares2 is opened in the app
+      And Alice browses into <item>
+      Then folder <item> is opened in the app
       And the upload FAB is <fab>
       When Alice navigates back
-      Then listshares2 should be listed in the Shared with me list
+      Then <item> should be listed in the Shared with me list
 
       Examples:
-        | permission | fab    |
-        | Viewer     | hidden |
-        | Editor     | shown  |
+        | item        | permission | fab    |
+        | listshares2 | Viewer     | hidden |
+        | listshares3 | Editor     | shown  |
 
-    Scenario Outline: Viewer-shared folder can be set offline and shows only the permalink
+    Scenario Outline: Viewer-shared folder can be set as available offline
       Given the following items have been created in Bob account
-        | type     | name   |
-        | <type>   | <item> |
+        | type   | name   |
+        | <type> | <item> |
       And Bob has shared <type> <item> with Alice with
         | permission | <permission> |
       When Alice taps the Shares tab
       And Alice selects to set as av.offline the item <item>
-      Then Alice should see <type> <item> as av.offline
-      When Alice selects to share the <type> <item>
+      Then Alice should see the <type> <item> as av.offline
+
+      Examples:
+        | type   | item        | permission |
+        | folder | listshares4 | Viewer     |
+
+    Scenario Outline: Viewer-shared folder sharing panel shows only the permalink
+      Given the following items have been created in Bob account
+        | type   | name   |
+        | <type> | <item> |
+      And Bob has shared <type> <item> with Alice with
+        | permission | <permission> |
+      When Alice taps the Shares tab
+      And Alice selects to share the <type> <item>
       Then the sharing panel shows the following sections
         | permalink         | shown  |
         | Share with people | hidden |
@@ -134,4 +146,4 @@ Feature: Sharing NG
 
       Examples:
         | type   | item        | permission |
-        | folder | listshares3 | Viewer     |
+        | folder | listshares5 | Viewer     |

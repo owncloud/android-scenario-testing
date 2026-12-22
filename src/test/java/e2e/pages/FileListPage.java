@@ -91,6 +91,7 @@ public class FileListPage extends CommonPage {
 
     private static final String CLOSE_SELECTION_MODE_UI_SELECTOR = "new UiSelector().resourceId(\"com.owncloud.android:id/action_mode_close_button\")";
     private static final String FAB_EXPAND_MENU_BUTTON_ID = "com.owncloud.android:id/fab_expand_menu_button";
+    private static final String FAB_MAIN_ID = "com.owncloud.android:id/fab_main";
     private static final String ROOT_TOOLBAR_LEFT_ICON_ID = "com.owncloud.android:id/root_toolbar_left_icon";
     private static final String CREATE_FOLDER_FAB_ID = "com.owncloud.android:id/fab_mkdir";
     private static final String UPLOAD_FAB_ID = "com.owncloud.android:id/fab_upload";
@@ -242,6 +243,11 @@ public class FileListPage extends CommonPage {
         findUIAutomatorDescription(MORE_OPTIONS_DESCRIPTION).click();
     }
 
+    public void dismissOptionsMenu() {
+        Log.log(Level.FINE, "Dismiss options menu");
+        driver.navigate().back();
+    }
+
     public boolean isOperationAvailable(String operationName) {
         Log.log(Level.FINE, "Check if operation is available: " + operationName);
         openMenuActions();
@@ -340,7 +346,7 @@ public class FileListPage extends CommonPage {
 
     public boolean isFabDisplayed() {
         Log.log(Level.FINE, "Check if FAB is displayed");
-        return !findListId(FAB_EXPAND_MENU_BUTTON_ID).isEmpty();
+        return !findListId(FAB_MAIN_ID).isEmpty();
     }
 
     private void selectOperationMenu(String operationName) {

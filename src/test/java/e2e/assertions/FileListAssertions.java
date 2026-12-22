@@ -244,6 +244,8 @@ public class FileListAssertions {
         assertThat(world.fileListPage().isAvailableOfflineActionVisible())
                 .as("'available offline' action should not be visible for item already marked offline")
                 .isFalse();
+        world.fileListPage().dismissOptionsMenu();
+        world.fileListPage().closeSelectionMode();
     }
 
     public void assertItemIsMarkedAsUnavailableOffline(String path) {
@@ -254,6 +256,8 @@ public class FileListAssertions {
         assertThat(world.fileListPage().isUnavailableOfflineActionVisible())
                 .as("'unavailable offline' action should not be visible")
                 .isFalse();
+        world.fileListPage().dismissOptionsMenu();
+        world.fileListPage().closeSelectionMode();
     }
 
     public void assertDisplayedListMatchesServer(String path, ArrayList<OCFile> serverFiles) {
