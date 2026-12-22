@@ -119,8 +119,8 @@ public class ShareNGAssertions {
     private void assertSharedBy(String itemName, String expectedSharer) {
         String actual = world.sharedWithMeNGPage().getSharedByText(itemName);
         assertThat(actual)
-                .as("entry '%s' should display sharer '%s'", itemName, expectedSharer)
-                .contains(expectedSharer);
+                .as("entry '%s' should display 'Shared by %s'", itemName, expectedSharer)
+                .isEqualTo("Shared by " + expectedSharer);
     }
 
     private void assertSizeDisplayed(String itemName, String expected) {
