@@ -346,7 +346,7 @@ public class FileListPage extends CommonPage {
 
     public boolean isFabDisplayed() {
         Log.log(Level.FINE, "Check if FAB is displayed");
-        return !findListId(FAB_MAIN_ID).isEmpty();
+        return !waitForListById(WAIT_TIME, FAB_MAIN_ID).isEmpty();
     }
 
     private void selectOperationMenu(String operationName) {

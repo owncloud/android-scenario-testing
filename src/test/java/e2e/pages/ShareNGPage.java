@@ -92,7 +92,7 @@ public class ShareNGPage extends CommonPage {
 
     public boolean isPermalinkButtonDisplayed() {
         Log.log(Level.FINE, "Check if permalink button is displayed");
-        return !findListId("com.owncloud.android:id/permanent_link_button").isEmpty();
+        return !waitForListById(WAIT_TIME, "com.owncloud.android:id/permanent_link_button").isEmpty();
     }
 
     public void tapPermalinkButton() {
